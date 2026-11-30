@@ -11,8 +11,23 @@ const authRouter = require("./routes/auth");
 const profileRouter = require("./routes/profile");
 const connectionRouter = require("./routes/connection");
 const userRouter = require("./routes/user");
+const cors = require("cors");
 
 
+const allowedOrigins = ["http://localhost:3000","http://localhost:3001", "https://myapp.com"];
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // allow requests with no origin (Postman, curl, server-to-server)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 app.use(express.json()); // middleware to parse the body of the request
 app.use(cookieParser()); // middleware to parse the cookies of the request
 app.use("/", authRouter);

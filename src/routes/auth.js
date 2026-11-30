@@ -24,18 +24,18 @@ authRouter.post("/signup", async (req, res) => {
   authRouter.post("/login", async (req, res) => {
     try {
       const { email, password } = req.body;
-      const user = await User.findOne({ email: email });
+      const user = await User.findOne({ email: email }).select("+password");
       console.log(user);
       if (!user) {
-        throw new Error("Email is incorrct");
+        res.status(400).json({message:"Email is incorrect"})
       }
       const isPassWordCorrect = await user.validatePassword(password);
       if (!isPassWordCorrect) {
-        throw new Error("Password is incorrect");
+        res.status(400).json({message:"Password is incorrect"})
       }
       const token = await user.generateAuthToken();
       res.cookie("token", token, { expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) });
-      res.send("Login successful");
+      res.status(200).json({message:"Login successful",token:token,data:user});
     } catch (error) {
       res.status(404).send(error.message);
     }

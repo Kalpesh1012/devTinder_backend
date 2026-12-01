@@ -2,6 +2,7 @@
     const validator=require("validator");
     const validatorSignUp=(req)=>{
     const {firstName,lastName,email,password}=req.body;
+    
     if(!firstName || !lastName || !email || !password){
         throw new Error("All fields are required");
     }
@@ -25,7 +26,9 @@ const validatorUpdateProfile=(req)=>{
         "lastName",
         "gender",
         "profilePicture",
+        "age",
         "skills",
+        "about"
     ]
     console.log(req.body);
     const validateFields=Object.keys(req.body).every(keys=>VALID_FIELDS_TO_UPDATE.includes(keys))

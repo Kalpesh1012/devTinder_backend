@@ -24,7 +24,7 @@ profileRouter.get("/profile", userAuth, async (req, res) => {
         const validateFields=validatorUpdateProfile(req);
         console.log(validateFields);
         if(!validateFields){
-            throw new Error("Invalid fields");
+            res.status(404).json({message:"Invalid field to update"});
         }
         const reqBody=req.body;
         const updatedFields=Object.keys(reqBody).reduce((acc,key)=>{
@@ -36,7 +36,7 @@ profileRouter.get("/profile", userAuth, async (req, res) => {
             user._id,
             updatedFields,
             {new:true}
-        )
+        ).select("firstName lastName email gender about age profilePicture skills")
 
         res.send({message:"Profile updated successfully",user:updatedUser})
     } catch (error) {

@@ -89,7 +89,7 @@ const userSchema = new mongoose.Schema(
 userSchema.methods.generateAuthToken = async function () {
   const user = this;
   const token = jwt.sign({ _id: user._id }, process.env.JWT_SECRET, {
-    expiresIn: "1h",
+    expiresIn: "7d",
   });
   return token;
 };

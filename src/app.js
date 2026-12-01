@@ -14,6 +14,7 @@ const userRouter = require("./routes/user");
 const cors = require("cors");
 
 
+
 const allowedOrigins = ["http://localhost:3000","http://localhost:3001", "https://myapp.com"];
 app.use(
   cors({
@@ -32,8 +33,9 @@ app.use(express.json()); // middleware to parse the body of the request
 app.use(cookieParser()); // middleware to parse the cookies of the request
 app.use("/", authRouter);
 app.use("/", profileRouter);
-app.use("/",connectionRouter)
-app.use("/",userRouter)
+app.use("/",connectionRouter);
+app.use("/",userRouter);
+
 
 
 
